@@ -1,0 +1,94 @@
+:root {
+  --range-track: #e4e4e7;
+  --range-thumb: #18181b;
+  --range-thumb-border: #ffffff;
+  --color-border: #e4e4e7;
+  --scroll-track: #fafafa;
+  --scroll-thumb: #d4d4d8;
+  --scroll-thumb-hover: #a1a1aa;
+}
+
+html.dark {
+  --range-track: #27272a;
+  --range-thumb: #fafafa;
+  --range-thumb-border: #09090b;
+  --color-border: #27272a;
+  --scroll-track: #09090b;
+  --scroll-thumb: #27272a;
+  --scroll-thumb-hover: #3f3f46;
+}
+
+/* Minimalist shadcn-style range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--range-track);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--range-thumb);
+  border: 2px solid var(--range-thumb-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover,
+input[type='range']::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--range-thumb);
+  border: 2px solid var(--range-thumb-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+input[type='color'] {
+  -webkit-appearance: none;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type='color']::-webkit-color-swatch {
+  border: none;
+}
+
+/* Subtle custom scrollbar for desktop sidebar */
+.editor-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.editor-scroll::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+.editor-scroll::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 9999px;
+}
+
+.editor-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
